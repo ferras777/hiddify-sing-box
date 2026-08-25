@@ -50,6 +50,7 @@ func TestRealityClientVersionAgainstXrayMin(t *testing.T) {
 		MinClientVer: []byte{26, 3, 27},
 		ShortIds:     map[[8]byte]bool{shortID: true},
 	}
+	reality.DetectPostHandshakeRecordsLens(serverConfig)
 
 	realityListener, err := net.Listen("tcp", "127.0.0.1:0")
 	require.NoError(t, err)
