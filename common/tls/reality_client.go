@@ -41,6 +41,7 @@ import (
 	"golang.org/x/crypto/hkdf"
 	"golang.org/x/net/http2"
 )
+var realityClientVersion = [3]byte{26, 7, 0}
 
 var _ ConfigCompat = (*RealityClientConfig)(nil)
 
@@ -183,9 +184,7 @@ func (e *RealityClientConfig) ClientHandshake(ctx context.Context, conn net.Conn
 	}
 	binary.BigEndian.PutUint64(hello.SessionId, uint64(nowTime.Unix()))
 
-	hello.SessionId[0] = 1
-	hello.SessionId[1] = 8
-	hello.SessionId[2] = 1
+	copy(hello.SessionId[:3], realityClientVersion[:])
 	binary.BigEndian.PutUint32(hello.SessionId[4:], uint32(time.Now().Unix()))
 	copy(hello.SessionId[8:], e.shortID[:])
 	if debug.Enabled {
