@@ -42,7 +42,7 @@ import (
 	"golang.org/x/net/http2"
 )
 
-var realityClientVersion = [3]byte{26, 7, 0}
+var realityClientVersion = [3]byte{1, 8, 1}
 
 var _ ConfigCompat = (*RealityClientConfig)(nil)
 
