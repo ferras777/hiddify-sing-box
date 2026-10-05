@@ -46,7 +46,7 @@ func TestRealityClientVersionAgainstXrayMin(t *testing.T) {
 		ServerName: "example.com",
 		UTLS: &option.OutboundUTLSOptions{
 			Enabled:     true,
-			Fingerprint: "chrome",
+			Fingerprint: "firefox", // REALITY must override to chrome: Xray 26.9.8+ requires X25519MLKEM768
 		},
 		Reality: &option.OutboundRealityOptions{
 			Enabled:   true,
